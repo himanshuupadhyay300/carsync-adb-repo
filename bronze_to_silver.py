@@ -69,7 +69,7 @@ from delta.tables import DeltaTable
 print("[STEP 4] Validating load settings")
 
 target_table = "adb_caresync.silver." + table_name
-load_type_norm = load_type.strip().upper()
+load_type_norm = str(load_type).strip().upper() if load_type else 'FULL'
 
 SUPPORTED_LOAD_TYPES = {"FULL", "APPEND", "MERGE"}
 if load_type_norm not in SUPPORTED_LOAD_TYPES:
