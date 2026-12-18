@@ -197,3 +197,38 @@ dbutils.notebook.exit(str(record_count))
 
 # Drop duplicate records from the DataFrame
 updated_df = updated_df.dropDuplicates()
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT COUNT(*) FROM silver.hospitals;
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC
+# MAGIC SELECT COUNT(*) FROM silver.doctors;
+# MAGIC
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC
+# MAGIC SELECT COUNT(*) FROM silver.patients;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT
+# MAGIC     COUNT(*) AS total_records,
+# MAGIC     COUNT(DISTINCT patient_id) AS unique_patients
+# MAGIC FROM silver.patients;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT *
+# MAGIC FROM silver.patients
+# MAGIC WHERE first_name = 'Oliver'
+# MAGIC   AND last_name = 'Hayes';
